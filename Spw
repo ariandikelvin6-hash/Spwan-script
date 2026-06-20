@@ -1,0 +1,109 @@
+local NexusUI = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/LeoAlip/NexusUI/refs/heads/main/NexusUI.lua"
+))()
+
+local Window = NexusUI:CreateWindow({
+    Name = "Sigma Hub",
+    Version = "1.0",
+    Author = "by AzizkelScript",
+    Size = UDim2.new(0, 550, 0, 425),
+    KeySystem = true -- false untuk mematikan
+})
+
+if Window.CreateKeySystem then
+    Window:CreateKeySystem({
+        Key = "AzizkelScriptmobile",
+        Link = "https://pastefy.app/QZrJbqDq/raw"
+    })
+end
+
+local Main = Window:CreateTab({
+    Name = "Main",
+    Icon = "rbxassetid://10723415903"
+})
+
+local ProfileSection = Main:CreateSection({
+    Name = "Profile"
+})
+
+local MainSection = Main:CreateSection({
+    Name = "Main"
+})
+
+local SettingsSection = Main:CreateSection({
+    Name = "Settings"
+})
+
+Window:AddProfile({
+    Section = ProfileSection,
+    Username = game.Players.LocalPlayer.Name,
+    Image = true
+})
+
+SettingsSection:CreateLabel({
+    Name = "Sigma Hub",
+    Description = "NexusUI Loaded Successfully"
+})
+
+MainSection:CreateButton({
+    Name = "Button",
+    Description = "Example Button",
+    Callback = function()
+        print("Button Clicked")
+    end
+})
+
+MainSection:CreateToggle({
+    Name = "Toggle",
+    Description = "Example Toggle",
+    Default = false,
+    Callback = function(v)
+        print(v)
+    end
+})
+
+MainSection:CreateDropdown({
+    Name = "Dropdown",
+    Options = {"One","Two","Three"},
+    Default = "One",
+    Callback = function(v)
+        print(v)
+    end
+})
+
+MainSection:CreateMultiDropdown({
+    Name = "MultiDropdown",
+    Options = {"One","Two","Three","Four"},
+    Defaults = {},
+    Callback = function(v)
+        print(table.concat(v,", "))
+    end
+})
+
+MainSection:CreateTextBox({
+    Name = "Textbox",
+    Placeholder = "Type Here",
+    Default = "",
+    Callback = function(v)
+        print(v)
+    end
+})
+
+MainSection:CreateSlider({
+    Name = "Slider",
+    Min = 0,
+    Max = 100,
+    Default = 50,
+    Decimals = 0,
+    Callback = function(v)
+        print(v)
+    end
+})
+
+MainSection:CreateColorPicker({
+    Name = "ColorPicker",
+    Default = Color3.fromRGB(255,170,0),
+    Callback = function(color)
+        print(color)
+    end
+})
